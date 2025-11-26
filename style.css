@@ -1,0 +1,213 @@
+/* ========== RESET ========== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; }
+
+/* ========== BASE ========== */
+body {
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #f3f3f3;
+  color: #333;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ========== HEADER ========== */
+header {
+  background: #333333;
+  color: #fff;
+  width: 100%;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.2);
+}
+.header-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 22px 24px;
+  text-align: center;
+}
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ========== MAIN CONTAINER (keeps cards + table aligned) ========== */
+.container {
+  max-width: 1200px;   /* same alignment width for cards + table */
+  margin: 38px auto;
+  padding: 0 24px;
+}
+
+/* ========== PRODUCT CARDS (single row, spaced evenly) ========== */
+.products {
+  display: flex;
+  justify-content: space-between;   /* four cards distributed evenly */
+  gap: 28px;
+  align-items: stretch;
+  margin-bottom: 36px;
+}
+
+/* card box style */
+.card {
+  width: 260px;               /* fixed width to match screenshot look */
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px 22px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 6px 18px rgba(28,33,41,0.07);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+/* badge */
+.badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  padding: 6px 10px;
+  border-radius: 18px;
+  font-size: 12px;
+  color: #fff;
+  font-weight: 600;
+}
+.badge.new { background: #ff6b6b; }
+.badge.popular { background: #ff8a50; }
+.badge.sale { background: #ff6bbf; }
+
+/* emoji icon with transition */
+.emoji {
+  font-size: 56px;
+  margin: 6px 0 16px;
+  display: inline-block;
+  transition: transform 260ms cubic-bezier(.2,.9,.2,1), filter 260ms;
+  will-change: transform;
+}
+.emoji:hover { transform: scale(1.18) rotate(7deg); filter: drop-shadow(0 6px 10px rgba(90,103,255,0.18)); }
+
+/* titles and description */
+.card-title {
+  font-size: 18px;
+  margin-bottom: 10px;
+  font-weight: 700;
+  color: #222;
+}
+.desc {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  padding: 0 6px;
+}
+
+/* price and button */
+.price {
+  color: #5a67ff;
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+.btn {
+  background: #5a67ff;
+  color: #fff;
+  border: none;
+  padding: 10px 30px;
+  border-radius: 28px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 10px rgba(90,103,255,0.12);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.btn:active { transform: translateY(1px); }
+
+/* ========== TABLE BOX (rounded big) ========== */
+.table-wrap {
+  margin-top: 26px;
+}
+.table-box {
+  background: #fff;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: 0 10px 28px rgba(28,33,41,0.06);
+}
+
+/* heading centered above table */
+.table-heading {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 18px;
+  font-weight: 700;
+  color: #333;
+}
+
+/* table styles */
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 14px;
+}
+.compare-table thead th {
+  background: #6672f0;
+  color: #fff;
+  padding: 14px 12px;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+.compare-table tbody td {
+  padding: 18px 12px;
+  text-align: center;
+  color: #444;
+  border-bottom: 1px solid #efefef;
+}
+.compare-table tbody tr td:first-child {
+  text-align: left;
+  padding-left: 34px;
+  color: #666;
+  width: 28%;
+}
+
+/* extra spacing below table box like screenshot */
+.table-box { margin-bottom: 30px; }
+
+/* ========== FOOTER ========== */
+footer {
+  background: #222;
+  padding: 18px 0;
+  margin-top: 36px;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 1100px) {
+  .products { gap: 18px; justify-content: center; }
+  .card { width: 230px; }
+}
+
+@media (max-width: 860px) {
+  .products { flex-wrap: wrap; justify-content: center; }
+  .card { width: 260px; margin-bottom: 18px; }
+  .compare-table tbody td { padding: 12px 8px; }
+  .compare-table thead th { font-size: 13px; padding: 10px 8px; }
+}
+
+@media (max-width: 520px) {
+  .container { padding: 0 16px; }
+  .card { width: 100%; max-width: 420px; }
+}
+@media (max-width: 400px) {
+  .emoji { font-size: 48px; }
+  .card-title { font-size: 16px; }
+  .price { font-size: 20px; }
+}
+table tr:last-child td {
+    border-bottom: none;
+}
